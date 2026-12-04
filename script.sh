@@ -58,7 +58,7 @@ if [ "$get" = "s" ]; then
  if [ "$get" = "s" ]; then
   read -s -p "Senha do root do MySQL: " SENHA_ROOT
   echo
-  git clone https://github.com/MagnaSync/database-mysql-schema
+  git clone https://github.com/AndrePissuto/TESTE-banco
   sudo docker exec -i -e MYSQL_PWD="$SENHA_ROOT" magnasync mysql -uroot < database-mysql-schema/script-tabelas.sql
   sudo docker exec -i -e MYSQL_PWD="$SENHA_ROOT" magnasync mysql -uroot < database-mysql-schema/script-inserts-selects.sql
   sudo docker exec -e MYSQL_PWD="$SENHA_ROOT" magnasync mysql -uroot -e "USE magnasync; SHOW TABLES;"
@@ -91,7 +91,7 @@ sudo docker run -d \
   -e DB_PASSWORD=sptech \
   -e SLACK_WEBHOOK_URL="$SLACK_WEBHOOK_URL" \
   eclipse-temurin:25 \
-  bash -c "apt-get update && apt-get install -y git maven && git clone https://github.com/MagnaSync/monitoramento-java-rede.git && cd monitoramento-java-rede/ScriptJavaMagnaSync && mvn clean package && java -jar target/ScriptJavaMagnaSync-1.0-SNAPSHOT.jar"
+  bash -c "apt-get update && apt-get install -y git maven && git clone https://github.com/AndrePissuto/TESTE-java && cd monitoramento-java-rede/ScriptJavaMagnaSync && mvn clean package && java -jar target/ScriptJavaMagnaSync-1.0-SNAPSHOT.jar"
 
 fi
 
@@ -114,7 +114,7 @@ if [ "$get" = "s" ]; then
   -e DB_USER=aluno2 \
   -e DB_PASSWORD=sptech \
   python:3.14 \
-  bash -c "apt-get update && apt-get install -y git && git clone https://github.com/MagnaSync/monitoramento-python-hardware && cd monitoramento-python-hardware && pip install -r requirements.txt && python script-captura-magnaSync.py"
+  bash -c "apt-get update && apt-get install -y git && git clone https://github.com/AndrePissuto/TESTE-python && cd monitoramento-python-hardware && pip install -r requirements.txt && python script-captura-magnaSync.py"
 
 fi
 
